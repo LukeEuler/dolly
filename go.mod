@@ -4,7 +4,6 @@ go 1.27
 
 require (
 	github.com/IBM/sarama v1.61.1
-	github.com/antonfisher/nested-logrus-formatter v1.3.1
 	github.com/pkg/errors v0.9.1
 	github.com/shopspring/decimal v1.6.0
 	github.com/sirupsen/logrus v1.10.2

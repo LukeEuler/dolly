@@ -4,8 +4,9 @@ import (
 	"fmt"
 	"os"
 
-	nested "github.com/antonfisher/nested-logrus-formatter"
 	"github.com/sirupsen/logrus"
+
+	"github.com/LukeEuler/dolly/nestedformatter"
 )
 
 func AddConsoleOut(level int) {
@@ -34,8 +35,8 @@ func (c *consoleHook) Levels() []logrus.Level {
 
 func newConsoleHook(level int) *consoleHook {
 	// logrus.TextFormatter 不支持对 logrus.Fields 的value数据进行换行处理：https://github.com/sirupsen/logrus/issues/608
-	// 所以换成使用 nested.Formatter：方便测试和线上查看定位问题
-	plainFormatter := &nested.Formatter{
+	// 所以换成使用 nestedformatter.Formatter：方便测试和线上查看定位问题
+	plainFormatter := &nestedformatter.Formatter{
 		NoFieldsColors:        true,
 		CustomCallerFormatter: callerFormatter,
 	}
