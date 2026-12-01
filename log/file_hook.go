@@ -5,11 +5,12 @@ import (
 	"time"
 
 	"github.com/sirupsen/logrus"
-	"gopkg.in/natefinch/lumberjack.v2"
+
+	"github.com/LukeEuler/dolly/rotatefile"
 )
 
 func AddFileOut(logFilePath string, level, maxSize, maxBackups, maxAge int) error {
-	writer := &lumberjack.Logger{
+	writer := &rotatefile.Logger{
 		Filename:   logFilePath,
 		MaxSize:    maxSize, // MB
 		MaxBackups: maxBackups,
@@ -26,7 +27,7 @@ func AddFileOut(logFilePath string, level, maxSize, maxBackups, maxAge int) erro
 
 	levels := getHookLevel(level)
 
-	hook := &lumberjackHook{
+	hook := &fileHook{
 		writer:    writer,
 		formatter: formatter,
 		levels:    levels,
@@ -36,18 +37,18 @@ func AddFileOut(logFilePath string, level, maxSize, maxBackups, maxAge int) erro
 	return nil
 }
 
-type lumberjackHook struct {
-	writer    *lumberjack.Logger
+type fileHook struct {
+	writer    *rotatefile.Logger
 	formatter logrus.Formatter
 	levels    []logrus.Level
 	mu        sync.Mutex
 }
 
-func (h *lumberjackHook) Levels() []logrus.Level {
+func (h *fileHook) Levels() []logrus.Level {
 	return h.levels
 }
 
-func (h *lumberjackHook) Fire(entry *logrus.Entry) error {
+func (h *fileHook) Fire(entry *logrus.Entry) error {
 	// formatter 不是并发安全的
 	h.mu.Lock()
 	defer h.mu.Unlock()
